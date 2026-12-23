@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""The command line: python3 <skill>/scripts/navmesh --data <Data folder> <command> (see lib/navmesh/cli.py)."""
+import os
+import sys
+
+sys.dont_write_bytecode = True      # before the first package import: nothing may be written beside the code
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+
+from navmesh.cli import main  # noqa: E402
+
+main()
