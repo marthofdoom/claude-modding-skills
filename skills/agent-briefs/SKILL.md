@@ -25,7 +25,7 @@ Use the matching template in `references/templates.md`. Every brief answers:
 4. **What is settled.** Decisions and causes already ruled out, with the owner's words where they matter.
 5. **Not yours.** Name the tempting neighbours. If the work seems to need one of them: stop and report.
 6. **The gate.** Which checks must pass on the final SHA, and that a new check has to catch a planted fault.
-7. **Working rules.** Temp folder, search limits, load limits, disk log, commit and push rules, no nested agents.
+7. **Working rules.** Temp folder, search limits, disk log, commit and push rules, no nested agents. Ask yourself two things the agent can't know: what else runs on this machine (give numbers for memory, processor and parallel processes), and what must never reach public output (game assets, private names, paths).
 8. **The report.** Word limit, final SHA, what ran and what was only read, deviations, and the 1 to 5 least certain spots as file:line.
 
 Mark your own guesses as guesses. An agent given a theory tends to confirm it, so for a diagnosis hand over the evidence and leave the theory out.
@@ -39,7 +39,7 @@ Mark your own guesses as guesses. An agent given a theory tends to confirm it, s
 
 A report is a claim. Before merging:
 
-1. Read the file list of the diff (`git diff --name-status base...branch`) for what you did **not** expect: new files, deletions, moves, files outside the brief. Unexplained means stop.
+1. Read the file list of the diff (`git diff --name-status main...branch`, with three dots: two dots also list everything main gained since) for what you did **not** expect: new files, deletions, moves, files outside the brief. Unexplained means stop.
 2. Read the diff itself, starting with the spots the agent named.
 3. Confirm that the checks ran on the exact final SHA.
 4. Get an independent review from a fresh agent. Give it the code, the brief and specific questions, not your conclusion.
@@ -58,7 +58,7 @@ Severity: SEV-1 crash or data loss, SEV-2 wrong behaviour users meet, SEV-3 wron
 
 Start a fresh agent for a fix round. Resuming a finished one pays for its whole history again. Point the new one at the branch, the SHA, the findings file and the HANDOFF at the end of the previous log.
 
-If an agent died, read its log and `git status` in its worktree first, commit usable work, then hand over what remains. Look inside a folder before removing it.
+If an agent died, read its log and `git status` in its worktree first, commit usable work, then hand over what remains. If a broken tool or a wrong premise caused the failure, say which of the old notes no longer count. Look inside a folder before removing it.
 
 ## Telling the user
 

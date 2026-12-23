@@ -56,5 +56,6 @@ Find the cause from the evidence. Say how sure you are, and what single observat
 - Do what the brief asks and nothing else. No refactors, renames or cleanups on the side.
 - Log to <path> after each step: what is verified, decisions and why, what remains. End it with a HANDOFF.
 - Commit and push your own branch at sensible checkpoints. No merge, tag, release or force-push, no bare `git stash`.
-- Spawn no agents. Long runs as <background method>, with <CPU limit>.
+- Spawn no agents. Long runs as <background method>. This machine is shared: at most <N> parallel processes, <N> GB memory, <CPU limit>.
+- Public output may carry <what is allowed>, never <game assets, private names, paths>.
 ```
